@@ -1,23 +1,29 @@
-# create .gitignore
-cat > .gitignore << 'EOF'
-# Python
+# ---------------------------
+# Python cache and compiled files
+# ---------------------------
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
 *.so
 
-# Virtual envs
+# ---------------------------
+# Virtual environments
+# ---------------------------
 venv/
 env/
 .venv/
 ENV/
 
-# Jupyter
+# ---------------------------
+# Jupyter notebooks
+# ---------------------------
 .ipynb_checkpoints/
 *.ipynb
 
-# Data and models (ignored so they don't get pushed)
+# ---------------------------
+# Data and models
+# ---------------------------
 data/
 datasets/
 raw_data/
@@ -25,25 +31,26 @@ processed_data/
 models/
 checkpoints/
 Dataset/
+dataset/
+bert_rumor_model/model.safetensors
 
+# ---------------------------
 # Environment files with secrets
+# ---------------------------
 .env
 
-# OS files
+# ---------------------------
+# OS-specific files
+# ---------------------------
 .DS_Store
 Thumbs.db
 
-# Visual Studio Code
+# ---------------------------
+# IDE / editor settings
+# ---------------------------
 .vscode/
 
-# git lfs attributes
+# ---------------------------
+# Git LFS attributes
+# ---------------------------
 .gitattributes
-EOF
-bert_rumor_model/model.safetensors
-
-
-# Ignore dataset folder
-dataset/
-
-# Ignore large model files
-bert_rumor_model/model.safetensors
