@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        .container { max-width: 700px; margin: 50px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+        h1 { text-align: center; color: #333; }
+        h2 { color: #555; }
+        form { margin-bottom: 20px; }
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button.image-btn { background-color: #4CAF50; color: white; }
+        button.text-btn { background-color: #2196F3; color: white; }
+        .result { margin-top: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background-color: #fafafa; }
+        img.uploaded-image { max-width: 100%; margin-top: 10px; border-radius: 5px; }
+        textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; resize: vertical; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fake News Detection</h1>
+
+        <!-- IMAGE SECTION -->
+        <h2>Check Image</h2>
+        <form action="/predict/image" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit" class="image-btn">Predict Image</button>
+        </form>
+
+        {% if image_prediction %}
+        <div class="result">
+            <h3>Prediction: {{ image_prediction }}</h3>
+            <!-- Display uploaded image -->
+            {% if image_path %}
+                <img src="{{ image_path }}" alt="Uploaded Image" class="uploaded-image">
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <hr>
+
+        <!-- TEXT SECTION -->
+        <h2>Check Text / URL</h2>
+        <form action="/predict/text" method="post">
+            <textarea name="user_text" rows="5" placeholder="Paste text or URL here..." required>{{ user_text if user_text else "" }}</textarea><br>
+            <button type="submit" class="text-btn">Predict Text</button>
+        </form>
+
+        {% if text_prediction %}
+        <div class="result">
+            <h3>Prediction: {{ text_prediction }}</h3>
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
